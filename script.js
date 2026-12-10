@@ -2515,13 +2515,21 @@ const startBeheer = document.getElementById("startBeheer");
 
 if (startToevoegen) {
     startToevoegen.addEventListener("click", () => {
+
         document.querySelector(".startpagina")?.classList.add("hidden");
 
         const formulier = document.querySelector(".formulier");
+
         if (formulier) {
+
+            formulierNormaalMaken();
+
             formulier.classList.remove("hidden");
-            formulier.scrollIntoView({ behavior: "smooth" });
+
+            formulierTonen();
+
         }
+
     });
 }
 
