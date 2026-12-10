@@ -48,6 +48,14 @@ const CATEGORIEEN = [
 
 ];
 
+// ======================================
+// EIGEN CATEGORIEËN
+// ======================================
+
+let eigenCategorieen = JSON.parse(
+    localStorage.getItem("mijnEigenCategorieen") || "[]"
+);
+
 
 // ======================================
 // ELEMENTEN
@@ -147,6 +155,8 @@ document.addEventListener(
         formulierNormaalMaken();
 
         formulierVerbergen();
+
+        categorieDropdownVullen();
 
         categorieKnoppenInstellen();
 
@@ -483,31 +493,6 @@ function formulierNormaalMaken() {
 
     formulierLeegmaken();
 
-        if (categorieInput) {
-
-        categorieInput.innerHTML = "";
-
-        CATEGORIEEN.forEach(
-            function (categorie) {
-
-                const optie =
-                    document.createElement("option");
-
-                optie.value =
-                    categorie;
-
-                optie.textContent =
-                    categorie;
-
-                categorieInput.appendChild(
-                    optie
-                );
-
-            }
-        );
-
-    }
-
 
     if (formulierTitel) {
 
@@ -632,25 +617,24 @@ function receptToevoegen() {
     }
 
 
-    // ----------------------------------
-    // CATEGORIE CONTROLEREN
-    // ----------------------------------
+// ----------------------------------
+// CATEGORIE CONTROLEREN
+// ----------------------------------
 
-    if (
-        !CATEGORIEEN.includes(
-            categorie
-        )
-    ) {
+if (
+    !CATEGORIEEN.includes(categorie) &&
+    !eigenCategorieen.includes(categorie)
+) {
 
-        alert(
-            "Kies een geldige categorie."
-        );
+    alert(
+        "Kies een geldige categorie."
+    );
 
-        categorieInput.focus();
+    categorieInput.focus();
 
-        return;
+    return;
 
-    }
+}
 
 
     // ==================================
@@ -947,14 +931,11 @@ function categorieKnoppenInstellen() {
                     alleenFavorieten =
                         false;
 
-                 weergaveGestart =
-                       true;
-
-               document.querySelector(".categorieen").hidden = true;
-                document.querySelector(".recepten").hidden = false;
+                    weergaveGestart =
+                        true;
 
 
-                     knoppenBijwerken();
+                    knoppenBijwerken();
 
                     receptenWeergeven();
 
@@ -968,6 +949,99 @@ function categorieKnoppenInstellen() {
 
 
     knoppenBijwerken();
+
+}
+
+// ======================================
+// CATEGORIE DROPDOWN VULLEN
+// ======================================
+
+function categorieDropdownVullen() {
+
+    categorieInput.innerHTML = "";
+
+    // Keuzelijst vullen met standaard en eigen categorieën
+    const alleCategorieen = [
+        ...new Set([
+            ...CATEGORIEEN,
+            ...eigenCategorieen
+        ])
+    ];
+
+    // Eerste optie
+    const kiesOptie = document.createElement("option");
+    kiesOptie.value = "";
+    kiesOptie.textContent = "Kies een categorie";
+    categorieInput.appendChild(kiesOptie);
+
+    // Bestaande categorieën toevoegen
+    alleCategorieen.forEach(function (categorie) {
+
+        const optie = document.createElement("option");
+
+        optie.value = categorie;
+        optie.textContent = categorie;
+
+        categorieInput.appendChild(optie);
+
+    });
+
+    // Optie om een nieuwe categorie te maken
+    const nieuweOptie = document.createElement("option");
+
+    nieuweOptie.value = "__nieuwe_categorie__";
+    nieuweOptie.textContent = "+ Maak nieuwe categorie";
+
+    categorieInput.appendChild(nieuweOptie);
+
+    // Reageren op de gekozen optie
+    categorieInput.onchange = function () {
+
+        if (categorieInput.value !== "__nieuwe_categorie__") {
+            return;
+        }
+
+        const naam = prompt("Hoe wil je de nieuwe categorie noemen?");
+
+        if (naam === null || naam.trim() === "") {
+
+            categorieInput.value = "";
+            return;
+
+        }
+
+        const nieuweCategorie = naam.trim();
+
+        const bestaatAl = alleCategorieen.some(function (categorie) {
+
+            return categorie.toLowerCase() === nieuweCategorie.toLowerCase();
+
+        });
+
+        if (bestaatAl) {
+
+            alert("Deze categorie bestaat al.");
+
+            categorieInput.value = nieuweCategorie;
+            return;
+
+        }
+
+        // Nieuwe categorie opslaan
+        eigenCategorieen.push(nieuweCategorie);
+
+        localStorage.setItem(
+            "mijnEigenCategorieen",
+            JSON.stringify(eigenCategorieen)
+        );
+
+        // Keuzelijst opnieuw vullen
+        categorieDropdownVullen();
+
+        // Nieuwe categorie direct selecteren
+        categorieInput.value = nieuweCategorie;
+
+    };
 
 }
 
@@ -1986,7 +2060,10 @@ function receptenDownloaden() {
                 new Date().toISOString(),
 
             categorieen:
-                CATEGORIEEN,
+    [
+        ...CATEGORIEEN,
+        ...eigenCategorieen
+    ],
 
             aantalRecepten:
                 recepten.length,
@@ -2224,10 +2301,31 @@ function backupImporteren(bestand) {
                 recepten =
                     geimporteerdeRecepten;
 
+                // Eigen categorieën uit de backup terugzetten
+if (
+    inhoud &&
+    Array.isArray(inhoud.categorieen)
+) {
+
+    eigenCategorieen =
+        inhoud.categorieen.filter(function (categorie) {
+
+            return !CATEGORIEEN.includes(categorie);
+
+        });
+
+    localStorage.setItem(
+        "mijnEigenCategorieen",
+        JSON.stringify(eigenCategorieen)
+    );
+
+}    
 
                 receptenMigreren();
 
                 receptenOpslaan();
+
+                categorieDropdownVullen();
 
                 categorieTellingenBijwerken();
 
@@ -2417,95 +2515,55 @@ const startBeheer = document.getElementById("startBeheer");
 
 if (startToevoegen) {
     startToevoegen.addEventListener("click", () => {
-
-        document.querySelector(".startpagina").hidden = true;
+        document.querySelector(".startpagina")?.classList.add("hidden");
 
         const formulier = document.querySelector(".formulier");
-
         if (formulier) {
-
-            formulier.hidden = false;
-
-            formulier.scrollIntoView({
-                behavior: "smooth"
-            });
-
+            formulier.classList.remove("hidden");
+            formulier.scrollIntoView({ behavior: "smooth" });
         }
-
     });
 }
 
 if (startCategorieen) {
     startCategorieen.addEventListener("click", () => {
-
-        document.querySelector(".startpagina").hidden = true;
+        document.querySelector(".startpagina")?.classList.add("hidden");
 
         const categorieen = document.querySelector(".categorieen");
-
         if (categorieen) {
-
-            categorieen.hidden = false;
-
-            categorieen.scrollIntoView({
-                behavior: "smooth"
-            });
-
+            categorieen.classList.remove("hidden");
+            categorieen.scrollIntoView({ behavior: "smooth" });
         }
-
     });
 }
 
 if (startFavorieten) {
     startFavorieten.addEventListener("click", () => {
+        document.querySelector(".startpagina")?.classList.add("hidden");
 
-        document.querySelector(".startpagina").hidden = true;
-
-        const receptenSectie =
-            document.querySelector(".recepten");
-
-        if (receptenSectie) {
-
-            receptenSectie.hidden = false;
-
-            receptenSectie.scrollIntoView({
-                behavior: "smooth"
-            });
-
+        const recepten = document.querySelector(".recepten");
+        if (recepten) {
+            recepten.classList.remove("hidden");
+            recepten.scrollIntoView({ behavior: "smooth" });
         }
 
-        if (
-            typeof favorietenKnop !== "undefined" &&
-            favorietenKnop
-        ) {
-
+        if (typeof favorietenKnop !== "undefined" && favorietenKnop) {
             favorietenKnop.click();
-
         }
-
     });
 }
 
 if (startBeheer) {
     startBeheer.addEventListener("click", () => {
+        document.querySelector(".startpagina")?.classList.add("hidden");
 
-        document.querySelector(".startpagina").hidden = true;
-
-        const beheer =
-            document.querySelector(".beheer");
-
+        const beheer = document.querySelector(".beheer");
         if (beheer) {
-
-            beheer.hidden = false;
-
-            beheer.scrollIntoView({
-                behavior: "smooth"
-            });
-
+            beheer.classList.remove("hidden");
+            beheer.scrollIntoView({ behavior: "smooth" });
         }
-
     });
 }
 // ======================================
 // EINDE SCRIPT
 // ======================================
-
