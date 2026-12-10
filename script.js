@@ -2504,6 +2504,7 @@ window.formulierTonen =
 window.formulierVerbergen =
     formulierVerbergen;
 
+
 // ======================================
 // STARTPAGINA - PANELEN
 // ======================================
@@ -2513,7 +2514,7 @@ const startCategorieen = document.getElementById("startCategorieen");
 const startFavorieten = document.getElementById("startFavorieten");
 const startBeheer = document.getElementById("startBeheer");
 
-// Alle panelen eerst verbergen
+// Alle panelen verbergen
 function panelenVerbergen() {
 
     const panelen = document.querySelectorAll(
@@ -2521,15 +2522,12 @@ function panelenVerbergen() {
     );
 
     panelen.forEach(function (paneel) {
-
         paneel.hidden = true;
-        paneel.classList.add("hidden");
-
     });
 
 }
 
-// Gekozen paneel zichtbaar maken
+// Gekozen paneel openen
 function paneelOpenen(keuze) {
 
     panelenVerbergen();
@@ -2537,24 +2535,31 @@ function paneelOpenen(keuze) {
     const paneel = document.querySelector(keuze);
 
     if (paneel) {
-
         paneel.hidden = false;
-        paneel.classList.remove("hidden");
 
         paneel.scrollIntoView({
             behavior: "smooth"
         });
+    }
 
+}
+
+// Startmenu verbergen
+function startmenuVerbergen() {
+
+    const startmenu = document.querySelector(".startpagina");
+
+    if (startmenu) {
+        startmenu.hidden = true;
     }
 
 }
 
 // TOEVOEGEN
 if (startToevoegen) {
-    startToevoegen.addEventListener("click", () => {
+    startToevoegen.addEventListener("click", function () {
 
-        document.querySelector(".startpagina")?.classList.add("hidden");
-
+        startmenuVerbergen();
         paneelOpenen(".formulier");
 
         formulierNormaalMaken();
@@ -2565,10 +2570,9 @@ if (startToevoegen) {
 
 // CATEGORIEËN
 if (startCategorieen) {
-    startCategorieen.addEventListener("click", () => {
+    startCategorieen.addEventListener("click", function () {
 
-        document.querySelector(".startpagina")?.classList.add("hidden");
-
+        startmenuVerbergen();
         paneelOpenen(".categorieen");
 
     });
@@ -2576,29 +2580,28 @@ if (startCategorieen) {
 
 // FAVORIETEN
 if (startFavorieten) {
-    startFavorieten.addEventListener("click", () => {
+    startFavorieten.addEventListener("click", function () {
 
-        document.querySelector(".startpagina")?.classList.add("hidden");
+        startmenuVerbergen();
 
         paneelOpenen(".recepten");
 
-        if (typeof favorietenKnop !== "undefined" && favorietenKnop) {
-            favorietenKnop.click();
-        }
+        toonFavorieten();
 
     });
 }
 
 // BEHEER
 if (startBeheer) {
-    startBeheer.addEventListener("click", () => {
+    startBeheer.addEventListener("click", function () {
 
-        document.querySelector(".startpagina")?.classList.add("hidden");
-
+        startmenuVerbergen();
         paneelOpenen(".beheer");
 
     });
 }
+
+
 
 // ======================================
 // EINDE SCRIPT
