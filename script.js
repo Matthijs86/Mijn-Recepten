@@ -115,7 +115,8 @@ const allesKnop =
 const categorieTitel =
     document.getElementById("categorieTitel");
 
-const categorieKnoppen =
+
+ let categorieKnoppen =
     document.querySelectorAll(
         ".categorie-knop"
     );
@@ -159,6 +160,8 @@ document.addEventListener(
         formulierVerbergen();
 
         categorieDropdownVullen();
+
+        eigenCategorieKnoppenMaken();
 
         categorieKnoppenInstellen();
 
@@ -914,7 +917,51 @@ function favorietWisselen(id) {
 // ======================================
 // CATEGORIEKNOPPEN
 // ======================================
+// ======================================
+// EIGEN CATEGORIEËN ALS KNOPPEN TONEN
+// ======================================
 
+function eigenCategorieKnoppenMaken() {
+
+    const container =
+        document.querySelector(".categorie-knoppen");
+
+    if (!container) {
+        return;
+    }
+
+    eigenCategorieen.forEach(function (categorie) {
+
+        const bestaatAl =
+            Array.from(
+                container.querySelectorAll(".categorie-knop")
+            ).some(function (knop) {
+
+                return knop.dataset.categorie.toLowerCase() ===
+                    categorie.toLowerCase();
+
+            });
+
+        if (bestaatAl) {
+            return;
+        }
+
+        const knop =
+            document.createElement("button");
+
+        knop.type = "button";
+        knop.className = "categorie-knop";
+        knop.dataset.categorie = categorie;
+        knop.textContent = categorie;
+
+        container.appendChild(knop);
+
+    });
+
+    categorieKnoppen =
+        document.querySelectorAll(".categorie-knop");
+
+}
 function categorieKnoppenInstellen() {
 
     categorieKnoppen.forEach(
