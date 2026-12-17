@@ -1097,7 +1097,44 @@ function categorieTellingenBijwerken() {
         }
     );
 
+    // ======================================
+// TERUG NAAR HOOFDMENU
+// ======================================
 
+const terugNaarMenu =
+    document.getElementById("terugNaarMenu");
+
+if (terugNaarMenu) {
+
+    terugNaarMenu.addEventListener(
+        "click",
+        function () {
+
+            panelenVerbergen();
+
+            const startpagina =
+                document.querySelector(".startpagina");
+
+            if (startpagina) {
+                startpagina.hidden = false;
+            }
+
+            huidigeCategorie = null;
+            alleenFavorieten = false;
+            weergaveGestart = false;
+
+            knoppenBijwerken();
+            receptenWeergeven();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
     // ==================================
     // FAVORIETEN
     // ==================================
