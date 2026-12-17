@@ -1862,47 +1862,66 @@ footer::before {
    ====================================== */
 
 .app-footer {
+    position: relative;
+
+    overflow: hidden;
+
     margin-top: 35px;
+
     padding: 24px 15px;
 
     text-align: center;
 
-    border-top: 1px solid rgba(78, 235, 255, 0.45);
+    border: 2px solid transparent;
+
+    border-radius: 22px;
 
     background:
         linear-gradient(
-            180deg,
-            rgba(12, 54, 85, 0.25),
-            rgba(9, 34, 58, 0.5)
-        );
+            145deg,
+            #f8fdff,
+            #dff4fa
+        ) padding-box,
+        linear-gradient(
+            110deg,
+            var(--accent-blauw),
+            #9ee7f5,
+            var(--accent-paars)
+        ) border-box;
 
     box-shadow:
-        0 -5px 20px rgba(78, 235, 255, 0.08);
+        0 8px 25px rgba(35, 104, 130, 0.12),
+        0 0 18px var(--accent-blauw-glow),
+        0 0 20px var(--accent-paars-glow);
 }
 
 /* Alleen de makerregel */
-.app-footer .maker {
+.app-footer .footer-maker {
+
     display: inline-block;
 
     padding: 8px 18px;
 
-    border: 1px solid rgba(78, 235, 255, 0.65);
+    border: 1px solid rgba(34, 191, 229, 0.5);
+
     border-radius: 12px;
 
-    color: #ffffff;
+    color: var(--tekst-donker);
 
     font-size: 0.95rem;
+
     font-weight: 700;
 
     text-shadow:
-        0 0 6px rgba(78, 235, 255, 0.9),
-        0 0 14px rgba(176, 105, 255, 0.55);
+        0 0 6px rgba(34, 191, 229, 0.25),
+        0 0 14px rgba(152, 114, 232, 0.15);
 
     box-shadow:
-        0 0 8px rgba(78, 235, 255, 0.25),
-        0 0 18px rgba(176, 105, 255, 0.12);
+        0 0 8px rgba(34, 191, 229, 0.12),
+        0 0 18px rgba(152, 114, 232, 0.10);
 
-    background: rgba(10, 45, 72, 0.45);
+    background: rgba(255, 255, 255, 0.55);
+
 }
 
 /* Mobiel */
