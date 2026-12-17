@@ -1915,3 +1915,52 @@ footer::before {
         padding: 7px 14px;
     }
 }
+/* ======================================
+   TERUG NAAR HOOFDMENU
+   ====================================== */
+
+.terug-menu-knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    margin-bottom: 18px;
+    padding: 10px 18px;
+
+    border: 2px solid var(--accent-blauw);
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e5f8fd,
+            #d7eff8
+        );
+
+    color: var(--accent-blauw-donker);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 12px rgba(34, 191, 229, 0.15);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.terug-menu-knop:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 12px var(--accent-blauw-glow);
+}
+
+.terug-menu-knop:active {
+    transform: translateY(0);
+}
