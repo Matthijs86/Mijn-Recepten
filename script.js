@@ -908,6 +908,7 @@ function favorietWisselen(id) {
 }
 
 
+
 // ======================================
 // CATEGORIEKNOPPEN
 // ======================================
@@ -924,7 +925,6 @@ function categorieKnoppenInstellen() {
                     const categorie =
                         knop.dataset.categorie;
 
-
                     huidigeCategorie =
                         categorie;
 
@@ -934,6 +934,8 @@ function categorieKnoppenInstellen() {
                     weergaveGestart =
                         true;
 
+                    // Receptenafdeling zichtbaar maken
+                    paneelOpenen(".recepten");
 
                     knoppenBijwerken();
 
@@ -947,10 +949,10 @@ function categorieKnoppenInstellen() {
         }
     );
 
-
     knoppenBijwerken();
 
 }
+
 
 // ======================================
 // CATEGORIE DROPDOWN VULLEN
