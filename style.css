@@ -1298,6 +1298,7 @@ body {
 }
 
 
+
 /* ======================================
    FOOTER
    ====================================== */
@@ -1305,24 +1306,36 @@ body {
 footer {
     position: relative;
 
+    overflow: hidden;
+
     margin-top: 34px;
 
-    padding:
-        28px 15px 20px;
+    padding: 24px 15px 20px;
 
     text-align: center;
 
-    border-top:
-        2px solid transparent;
+    border: 2px solid transparent;
+
+    border-radius: 22px;
 
     background:
         linear-gradient(
-            90deg,
-            transparent,
-            rgba(34, 191, 229, 0.65),
-            rgba(152, 114, 232, 0.65),
-            transparent
-        ) top center / 100% 2px no-repeat;
+            145deg,
+            #f8fdff,
+            #dff4fa
+        ) padding-box,
+
+        linear-gradient(
+            110deg,
+            var(--accent-blauw),
+            #9ee7f5,
+            var(--accent-paars)
+        ) border-box;
+
+    box-shadow:
+        0 8px 25px rgba(35, 104, 130, 0.12),
+        0 0 18px var(--accent-blauw-glow),
+        0 0 20px var(--accent-paars-glow);
 }
 
 footer::before {
@@ -1336,16 +1349,15 @@ footer::before {
 
     filter:
         drop-shadow(
-            0 0 6px
-            rgba(34, 191, 229, 0.35)
+            0 0 8px
+            rgba(34, 191, 229, 0.55)
         );
 }
 
 .footer-naam {
     margin-bottom: 5px;
 
-    color:
-        var(--tekst-donker);
+    color: var(--tekst-donker);
 
     font-size: 1.05rem;
 
@@ -1355,12 +1367,12 @@ footer::before {
 }
 
 .footer-maker {
-    color:
-        var(--tekst-midden);
+    color: var(--tekst-midden);
 
     font-size: 0.85rem;
-}
 
+    font-weight: 600;
+}
 
 /* ======================================
    VERBORGEN ELEMENTEN
