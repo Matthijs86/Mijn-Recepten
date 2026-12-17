@@ -133,6 +133,8 @@ let alleenFavorieten = false;
 
 let receptDatWordtBewerkt = null;
 
+let terugNaarScherm = "hoofdmenu";
+
 // Wordt true zodra de gebruiker een
 // categorie, favorieten of alle recepten
 // heeft aangeklikt. Zolang dit false is,
@@ -934,7 +936,11 @@ function categorieKnoppenInstellen() {
                     weergaveGestart =
                         true;
 
-                    // Receptenafdeling zichtbaar maken
+                    terugNaarScherm =
+                        "categorieen";
+                    
+                    terugKnopBijwerken();
+
                     paneelOpenen(".recepten");
 
                     knoppenBijwerken();
@@ -1097,44 +1103,6 @@ function categorieTellingenBijwerken() {
         }
     );
 
-    // ======================================
-// TERUG NAAR HOOFDMENU
-// ======================================
-
-const terugNaarMenu =
-    document.getElementById("terugNaarMenu");
-
-if (terugNaarMenu) {
-
-    terugNaarMenu.addEventListener(
-        "click",
-        function () {
-
-            panelenVerbergen();
-
-            const startpagina =
-                document.querySelector(".startpagina");
-
-            if (startpagina) {
-                startpagina.hidden = false;
-            }
-
-            huidigeCategorie = null;
-            alleenFavorieten = false;
-            weergaveGestart = false;
-
-            knoppenBijwerken();
-            receptenWeergeven();
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-        }
-    );
-
-}
     // ==================================
     // FAVORIETEN
     // ==================================
@@ -1277,6 +1245,10 @@ function toonAlleRecepten() {
     weergaveGestart =
         true;
 
+    terugNaarScherm =
+        "categorieen";
+
+    terugKnopBijwerken();
 
     knoppenBijwerken();
 
@@ -1302,6 +1274,10 @@ function toonFavorieten() {
     weergaveGestart =
         true;
 
+    terugNaarScherm =
+        "hoofdmenu";
+
+    terugKnopBijwerken();
 
     knoppenBijwerken();
 
@@ -1310,7 +1286,6 @@ function toonFavorieten() {
     scrollNaarRecepten();
 
 }
-
 
 // ======================================
 // RECEPTEN WEERGEVEN
@@ -2553,6 +2528,75 @@ const startCategorieen = document.getElementById("startCategorieen");
 const startFavorieten = document.getElementById("startFavorieten");
 const startBeheer = document.getElementById("startBeheer");
 
+// TERUG NAAR HOOFDMENU VANUIT CATEGORIEËN
+
+const terugNaarHoofdmenuCategorieen =
+    document.getElementById("terugNaarHoofdmenuCategorieen");
+
+if (terugNaarHoofdmenuCategorieen) {
+
+    terugNaarHoofdmenuCategorieen.addEventListener(
+        "click",
+        function () {
+
+            panelenVerbergen();
+
+            const startpagina =
+                document.querySelector(".startpagina");
+
+            if (startpagina) {
+                startpagina.hidden = false;
+            }
+
+            huidigeCategorie = null;
+            alleenFavorieten = false;
+            weergaveGestart = false;
+
+            knoppenBijwerken();
+            receptenWeergeven();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
+
+// TERUG NAAR HOOFDMENU VANUIT TOEVOEGEN
+
+const terugNaarHoofdmenuFormulier =
+    document.getElementById("terugNaarHoofdmenuFormulier");
+
+if (terugNaarHoofdmenuFormulier) {
+
+    terugNaarHoofdmenuFormulier.addEventListener(
+        "click",
+        function () {
+
+            formulierNormaalMaken();
+
+            panelenVerbergen();
+
+            const startpagina =
+                document.querySelector(".startpagina");
+
+            if (startpagina) {
+                startpagina.hidden = false;
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
+
 // Alle panelen verbergen
 function panelenVerbergen() {
 
@@ -2640,7 +2684,110 @@ if (startBeheer) {
     });
 }
 
+// ======================================
+// TERUGKNOP RECEPTENOVERZICHT
+// ======================================
 
+const terugNaarMenu =
+    document.getElementById("terugNaarMenu");
+
+function terugKnopBijwerken() {
+
+    if (!terugNaarMenu) {
+        return;
+    }
+
+    if (terugNaarScherm === "categorieen") {
+
+        terugNaarMenu.textContent =
+            "← Terug naar categorieën";
+
+    } else {
+
+        terugNaarMenu.textContent =
+            "← Terug naar hoofdmenu";
+
+    }
+
+}
+
+
+if (terugNaarMenu) {
+
+    terugNaarMenu.addEventListener(
+        "click",
+        function () {
+
+            panelenVerbergen();
+
+            if (terugNaarScherm === "categorieen") {
+
+                paneelOpenen(".categorieen");
+
+            } else {
+
+                const startpagina =
+                    document.querySelector(".startpagina");
+
+                if (startpagina) {
+                    startpagina.hidden = false;
+                }
+
+            }
+
+            huidigeCategorie = null;
+            alleenFavorieten = false;
+            weergaveGestart = false;
+
+            knoppenBijwerken();
+            receptenWeergeven();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
+
+// TERUG NAAR HOOFDMENU VANUIT BEHEER
+
+const terugNaarHoofdmenuBeheer =
+    document.getElementById("terugNaarHoofdmenuBeheer");
+
+if (terugNaarHoofdmenuBeheer) {
+
+    terugNaarHoofdmenuBeheer.addEventListener(
+        "click",
+        function () {
+
+            panelenVerbergen();
+
+            const startpagina =
+                document.querySelector(".startpagina");
+
+            if (startpagina) {
+                startpagina.hidden = false;
+            }
+
+            huidigeCategorie = null;
+            alleenFavorieten = false;
+            weergaveGestart = false;
+
+            knoppenBijwerken();
+            receptenWeergeven();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
 
 // ======================================
 // EINDE SCRIPT
