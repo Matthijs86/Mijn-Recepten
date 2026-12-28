@@ -54,7 +54,20 @@ const lijstTitel = document.getElementById("lijstTitel");
 const aantalRecepten = document.getElementById("aantalRecepten");
 
 const allesWissenKnop = document.getElementById("allesWissenKnop");
+const categorieVerwijderenKnop =
+    document.getElementById("categorieVerwijderenKnop");
 
+const categorieVerwijderenVeld =
+    document.getElementById("categorieVerwijderenVeld");
+
+const categorieVerwijderenSelect =
+    document.getElementById("categorieVerwijderenSelect");
+
+const categorieVerwijderenBevestigenKnop =
+    document.getElementById("categorieVerwijderenBevestigenKnop");
+
+const categorieVerwijderenAnnulerenKnop =
+    document.getElementById("categorieVerwijderenAnnulerenKnop");
 
 // ======================================
 // OPSLAG
@@ -295,7 +308,116 @@ function laadEigenCategorieen() {
     }
 
 }
+// ======================================
+// LIJST MET EIGEN CATEGORIEËN VOOR VERWIJDEREN
+// ======================================
 
+function vulCategorieVerwijderenSelect() {
+
+    categorieVerwijderenSelect.replaceChildren();
+
+    const eersteOptie =
+        document.createElement("option");
+
+    eersteOptie.value = "";
+    eersteOptie.textContent = "Kies een categorie";
+
+    categorieVerwijderenSelect.appendChild(
+        eersteOptie
+    );
+
+    eigenCategorieen.forEach(naam => {
+
+        const optie =
+            document.createElement("option");
+
+        optie.value = naam;
+        optie.textContent = naam;
+
+        categorieVerwijderenSelect.appendChild(
+            optie
+        );
+
+    });
+
+}
+
+// ======================================
+// EIGEN CATEGORIE VERWIJDEREN
+// ======================================
+
+function verwijderEigenCategorie() {
+
+    const naam =
+        categorieVerwijderenSelect.value;
+
+    if (!naam) {
+
+        alert("Kies eerst een categorie.");
+
+        return;
+
+    }
+
+    const aantalReceptenInCategorie =
+        recepten.filter(
+            recept => recept.categorie === naam
+        ).length;
+
+    if (aantalReceptenInCategorie > 0) {
+
+        alert(
+            "Deze categorie bevat nog recepten en kan daarom niet worden verwijderd."
+        );
+
+        return;
+
+    }
+
+    const bevestiging = confirm(
+        `Weet je zeker dat je de categorie "${naam}" wilt verwijderen?`
+    );
+
+    if (!bevestiging) {
+        return;
+    }
+
+    eigenCategorieen =
+        eigenCategorieen.filter(
+            categorie => categorie !== naam
+        );
+
+    try {
+
+        localStorage.setItem(
+            EIGEN_CATEGORIEEN_OPSLAG,
+            JSON.stringify(eigenCategorieen)
+        );
+
+    } catch (fout) {
+
+        console.error(
+            "Categorie verwijderen mislukt:",
+            fout
+        );
+
+        alert("De categorie kon niet worden verwijderd.");
+
+        laadEigenCategorieen();
+
+        return;
+
+    }
+
+    categorieVerwijderenVeld.hidden = true;
+
+    vulCategorieSelect();
+
+    render();
+
+    alert(`De categorie "${naam}" is verwijderd.`);
+
+}
 // ======================================
 // NIEUWE CATEGORIE OPSLAAN
 // ======================================
@@ -1503,6 +1625,44 @@ function render() {
 // ======================================
 // EVENT LISTENERS
 // ======================================
+// ======================================
+// CATEGORIE VERWIJDEREN KNOPPEN
+// ======================================
+
+categorieVerwijderenKnop.addEventListener(
+    "click",
+    () => {
+
+        vulCategorieVerwijderenSelect();
+
+        categorieVerwijderenVeld.hidden = false;
+
+        if (eigenCategorieen.length === 0) {
+
+            alert("Er zijn geen eigen categorieën om te verwijderen.");
+
+        }
+
+    }
+);
+
+
+categorieVerwijderenBevestigenKnop.addEventListener(
+    "click",
+    verwijderEigenCategorie
+);
+
+
+categorieVerwijderenAnnulerenKnop.addEventListener(
+    "click",
+    () => {
+
+        categorieVerwijderenSelect.value = "";
+
+        categorieVerwijderenVeld.hidden = true;
+
+    }
+);
 // ======================================
 // NIEUWE CATEGORIE KNOPPEN
 // ======================================
