@@ -620,3 +620,65 @@ button:focus-visible {
     }
 
 }
+/* ======================================
+   CATEGORIE INVOERVELD
+   ====================================== */
+
+.categorie-form-groep {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--rand);
+    border-radius: 16px;
+    background: #f3f7fc;
+}
+
+.nieuwe-categorie-knop {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    background: var(--lichtblauw);
+    color: var(--tekst);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#nieuweCategorieVeld {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+#nieuweCategorieVeld[hidden] {
+    display: none;
+}
+
+#nieuweCategorieOpslaanKnop,
+#nieuweCategorieAnnulerenKnop {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#nieuweCategorieOpslaanKnop {
+    background: linear-gradient(135deg, #b7a5df, #9fc5df);
+    color: white;
+}
+
+#nieuweCategorieAnnulerenKnop {
+    background: var(--lichtblauw);
+    color: var(--tekst);
+}
