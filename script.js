@@ -11,6 +11,20 @@
 const naamInput = document.getElementById("naamInput");
 const urlInput = document.getElementById("urlInput");
 const categorieInput = document.getElementById("categorieInput");
+const nieuweCategorieKnop =
+    document.getElementById("nieuweCategorieKnop");
+
+const nieuweCategorieVeld =
+    document.getElementById("nieuweCategorieVeld");
+
+const nieuweCategorieInput =
+    document.getElementById("nieuweCategorieInput");
+
+const nieuweCategorieOpslaanKnop =
+    document.getElementById("nieuweCategorieOpslaanKnop");
+
+const nieuweCategorieAnnulerenKnop =
+    document.getElementById("nieuweCategorieAnnulerenKnop");
 const notitieInput = document.getElementById("notitieInput");
 const favorietInput = document.getElementById("favorietInput");
 
@@ -282,6 +296,79 @@ function laadEigenCategorieen() {
 
 }
 
+// ======================================
+// NIEUWE CATEGORIE OPSLAAN
+// ======================================
+
+function nieuweCategorieOpslaan() {
+
+    const naam =
+        nieuweCategorieInput.value.trim();
+
+    if (!naam) {
+
+        alert("Vul eerst een categorienaam in.");
+
+        nieuweCategorieInput.focus();
+
+        return;
+
+    }
+
+    const bestaat =
+        alleCategorieNamen().some(
+            categorie =>
+                categorie.toLowerCase() === naam.toLowerCase()
+        );
+
+    if (bestaat) {
+
+        alert("Deze categorie bestaat al.");
+
+        nieuweCategorieInput.focus();
+
+        return;
+
+    }
+
+    eigenCategorieen.push(naam);
+
+    try {
+
+        localStorage.setItem(
+            EIGEN_CATEGORIEEN_OPSLAG,
+            JSON.stringify(eigenCategorieen)
+        );
+
+    } catch (fout) {
+
+        eigenCategorieen.pop();
+
+        console.error(
+            "Nieuwe categorie opslaan mislukt:",
+            fout
+        );
+
+        alert("De nieuwe categorie kon niet worden opgeslagen.");
+
+        return;
+
+    }
+
+    vulCategorieSelect();
+
+    categorieInput.value = naam;
+
+    nieuweCategorieInput.value = "";
+
+    nieuweCategorieVeld.hidden = true;
+
+    nieuweCategorieKnop.hidden = false;
+
+    render();
+
+}
+
 
 // ======================================
 // NAVIGATIE
@@ -416,8 +503,7 @@ function vulCategorieSelect() {
         eersteOptie
     );
 
-    alleCategorieNamen().forEach(naam => {
-
+    namen.forEach(naam => {
         const optie =
             document.createElement("option");
 
@@ -581,11 +667,61 @@ function renderCategorieKnoppen() {
         return;
     }
 
-    const knoppen =
+    // Alle bestaande categorieën ophalen
+    const namen = alleCategorieNamen();
+
+    // Bestaande knoppen ophalen
+    let knoppen = Array.from(
         categorieKnoppen.querySelectorAll(
             ".categorie-knop"
+        )
+    );
+
+    // Ontbrekende categorieknoppen toevoegen
+    namen.forEach(naam => {
+
+        const bestaat =
+            knoppen.some(
+                knop =>
+                    knop.dataset.categorie === naam
+            );
+
+        if (bestaat) {
+            return;
+        }
+
+        const knop =
+            document.createElement("button");
+
+        knop.type = "button";
+        knop.className = "categorie-knop";
+        knop.dataset.categorie = naam;
+
+        const naamElement =
+            document.createElement("span");
+
+        naamElement.className = "categorie-naam";
+        naamElement.textContent =
+            `${categorieIcoon(naam)} ${naam}`;
+
+        const aantalElement =
+            document.createElement("span");
+
+        aantalElement.className = "categorie-aantal";
+
+        knop.append(
+            naamElement,
+            aantalElement
         );
 
+        categorieKnoppen.appendChild(knop);
+
+        knoppen.push(knop);
+
+    });
+
+
+    // Alle categorieknoppen bijwerken
     knoppen.forEach(knop => {
 
         const naam =
@@ -609,7 +745,7 @@ function renderCategorieKnoppen() {
         if (telling) {
 
             telling.textContent =
-                `${aantal} ${aantal === 1 ? "recept" : "recepten"}`;
+                `(${aantal})`;
 
         }
 
@@ -1346,10 +1482,59 @@ function backupImporteren(bestand) {
 
 }
 
+// ======================================
+// RENDER
+// ======================================
+
+function render() {
+
+    updateDashboard();
+
+    renderCategorieKnoppen();
+
+    toonRecepten();
+
+}
 
 // ======================================
 // EVENT LISTENERS
 // ======================================
+// ======================================
+// NIEUWE CATEGORIE KNOPPEN
+// ======================================
+
+nieuweCategorieKnop.addEventListener(
+    "click",
+    () => {
+
+        nieuweCategorieVeld.hidden = false;
+
+        nieuweCategorieKnop.hidden = true;
+
+        nieuweCategorieInput.focus();
+
+    }
+);
+
+
+nieuweCategorieOpslaanKnop.addEventListener(
+    "click",
+    nieuweCategorieOpslaan
+);
+
+
+nieuweCategorieAnnulerenKnop.addEventListener(
+    "click",
+    () => {
+
+        nieuweCategorieInput.value = "";
+
+        nieuweCategorieVeld.hidden = true;
+
+        nieuweCategorieKnop.hidden = false;
+
+    }
+);
 
 startToevoegen.addEventListener(
     "click",
@@ -1450,19 +1635,7 @@ if (allesWissenKnop) {
 
 }
 
-// ======================================
-// RENDER
-// ======================================
 
-function render() {
-
-    updateDashboard();
-
-    renderCategorieKnoppen();
-
-    toonRecepten();
-
-}
 // ======================================
 // TERUGKNOPPEN AANMAKEN
 // ======================================
