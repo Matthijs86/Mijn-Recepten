@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -35,9 +36,7 @@
         href="style.css"
     >
 
-    <title>
-        Mijn Recepten
-    </title>
+    <title>Mijn Recepten</title>
 
 </head>
 
@@ -46,10 +45,7 @@
 
 <main class="app">
 
-
-    <!-- ==================================
-         HEADER
-    ================================== -->
+    <!-- HEADER -->
 
     <header class="app-header">
 
@@ -62,57 +58,50 @@
     </header>
 
 
-  <!-- ==================================
-     STARTPAGINA
-================================== -->
+    <!-- STARTPAGINA -->
 
-<section class="startpagina">
+    <section class="startpagina">
 
-    <button
-        type="button"
-        class="start-paneel start-paneel-toevoegen"
-        id="startToevoegen"
-    >
-        <span class="start-paneel-icoon">➕</span>
-        <span class="start-paneel-titel">Toevoegen</span>
-    </button>
+        <button
+            type="button"
+            class="start-paneel start-paneel-toevoegen"
+            id="startToevoegen"
+        >
+            <span class="start-paneel-icoon">➕</span>
+            <span class="start-paneel-titel">Toevoegen</span>
+        </button>
 
 
-    <button
-        type="button"
-        class="start-paneel start-paneel-categorieen"
-        id="startCategorieen"
-    >
-        <span class="start-paneel-icoon">🍽️</span>
-        <span class="start-paneel-titel">Categorieën</span>
-    </button>
+        <button
+            type="button"
+            class="start-paneel start-paneel-categorieen"
+            id="startCategorieen"
+        >
+            <span class="start-paneel-icoon">🍽️</span>
+            <span class="start-paneel-titel">Categorieën</span>
+        </button>
 
 
-    <button
-        type="button"
-        class="start-paneel start-paneel-favorieten"
-        id="startFavorieten"
-    >
-        <span class="start-paneel-icoon">♡</span>
-        <span class="start-paneel-titel">Favorieten</span>
-    </button>
+        <button
+            type="button"
+            class="start-paneel start-paneel-favorieten"
+            id="startFavorieten"
+        >
+            <span class="start-paneel-icoon">♡</span>
+            <span class="start-paneel-titel">Favorieten</span>
+        </button>
 
 
-    <button
-        type="button"
-        class="start-paneel start-paneel-beheer"
-        id="startBeheer"
-    >
-        <span class="start-paneel-icoon">⚙️</span>
-        <span class="start-paneel-titel">Beheer</span>
-    </button>
+        <button
+            type="button"
+            class="start-paneel start-paneel-beheer"
+            id="startBeheer"
+        >
+            <span class="start-paneel-icoon">⚙️</span>
+            <span class="start-paneel-titel">Beheer</span>
+        </button>
 
-</section>
-
-    <!-- ==================================
-         BESTAANDE APP-ONDERDELEN
-         VERBORGEN OP DE STARTPAGINA
-    ================================== -->
+    </section>
 
 
     <!-- FORMULIER -->
@@ -184,7 +173,7 @@
             type="button"
             id="opslaanKnop"
         >
-            Opslaan
+            🍳 Recept opslaan
         </button>
 
 
@@ -196,16 +185,16 @@
             Annuleren
         </button>
 
+
         <button
-    type="button"
-    id="terugNaarHoofdmenuKnop"
-    class="annuleren-knop"
->
-    🏠 Terug naar hoofdmenu
-</button>
+            type="button"
+            id="terugNaarHoofdmenuKnop"
+            class="annuleren-knop"
+        >
+            🏠 Terug naar hoofdmenu
+        </button>
 
     </section>
-
 
 
     <!-- CATEGORIEËN -->
@@ -216,105 +205,116 @@
         hidden
     >
 
-        <h2>
-            Categorieën
-        </h2>
+        <h2>Categorieën</h2>
 
 
         <div class="categorie-groep">
 
-            <h3>
-                Kies een categorie
-            </h3>
+            <h3>Kies een categorie</h3>
 
-           <div class="categorie-knoppen">
+            <div class="categorie-knoppen">
 
-    <!-- TYPE GERECHT -->
+                <button type="button" class="categorie-knop" data-categorie="Vis">
+                    <span class="categorie-naam">🐟 Vis</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Vis">
-        Vis
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Vlees">
+                    <span class="categorie-naam">🥩 Vlees</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Vlees">
-        Vlees
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Kip">
+                    <span class="categorie-naam">🍗 Kip</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Kip">
-        Kip
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Groente bijgerechten">
+                    <span class="categorie-naam">🥦 Groente bijgerechten</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Groente bijgerechten">
-        Groente bijgerechten
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Aardappel bijgerechten">
+                    <span class="categorie-naam">🥔 Aardappel bijgerechten</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Aardappel bijgerechten">
-        Aardappel bijgerechten
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Snacks">
+                    <span class="categorie-naam">🍟 Snacks</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Snacks">
-        Snacks
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Burgers en Sandwiches">
+                    <span class="categorie-naam">🍔 Burgers en Sandwiches</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Burgers en Sandwiches">
-        Burgers en Sandwiches
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Brood/Bakken">
+                    <span class="categorie-naam">🥖 Brood/Bakken</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Brood/Bakken">
-        Brood/Bakken
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Pasta's">
+                    <span class="categorie-naam">🍝 Pasta's</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Pasta's">
-        Pasta's
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Soepen">
+                    <span class="categorie-naam">🍲 Soepen</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Soepen">
-        Soepen
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Slowcook">
+                    <span class="categorie-naam">🥘 Slowcook</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Slowcook">
-        Slowcook
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Ontbijt">
+                    <span class="categorie-naam">🍳 Ontbijt</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Ontbijt">
-        Ontbijt
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Aziatisch">
+                    <span class="categorie-naam">🥢 Aziatisch</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
+                <button type="button" class="categorie-knop" data-categorie="Indiaas">
+                    <span class="categorie-naam">🍛 Indiaas</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <!-- WERELDKEUKENS -->
+                <button type="button" class="categorie-knop" data-categorie="Italiaans">
+                    <span class="categorie-naam">🇮🇹 Italiaans</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Aziatisch">
-        Aziatisch
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Nederlands">
+                    <span class="categorie-naam">🇳🇱 Nederlands</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Indiaas">
-        Indiaas
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Engels">
+                    <span class="categorie-naam">🇬🇧 Engels</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Italiaans">
-        Italiaans
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Mexicaans">
+                    <span class="categorie-naam">🌮 Mexicaans</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Nederlands">
-        Nederlands
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Latin">
+                    <span class="categorie-naam">🌎 Latin</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Engels">
-        Engels
-    </button>
+                <button type="button" class="categorie-knop" data-categorie="Afrikaans">
+                    <span class="categorie-naam">🌍 Afrikaans</span>
+                    <span class="categorie-aantal">0 recepten</span>
+                </button>
 
-    <button type="button" class="categorie-knop" data-categorie="Mexicaans">
-        Mexicaans
-    </button>
-
-    <button type="button" class="categorie-knop" data-categorie="Latin">
-        Latin
-    </button>
-
-    <button type="button" class="categorie-knop" data-categorie="Afrikaans">
-        Afrikaans
-    </button>
-
-</div>
+            </div>
 
         </div>
 
@@ -337,7 +337,6 @@
         </button>
 
     </section>
-
 
 
     <!-- RECEPTEN -->
@@ -365,26 +364,6 @@
 
 
         <div
-            id="zoekMelding"
-            class="zoek-melding"
-        >
-
-            <div class="zoek-melding-icoon">
-                🍴
-            </div>
-
-            <h3>
-                Kies een categorie
-            </h3>
-
-            <p>
-                Bekijk je recepten via een categorie of favorieten.
-            </p>
-
-        </div>
-
-
-        <div
             id="legeLijst"
             class="lege-lijst"
             hidden
@@ -394,9 +373,7 @@
                 🍽️
             </div>
 
-            <h3>
-                Geen recepten gevonden
-            </h3>
+            <h3>Geen recepten gevonden</h3>
 
             <p>
                 Er zijn geen recepten gevonden.
@@ -407,7 +384,6 @@
     </section>
 
 
-
     <!-- BEHEER -->
 
     <section
@@ -416,60 +392,56 @@
         hidden
     >
 
-        <h2>
-            ⚙️ Beheer
-        </h2>
+        <h2>⚙️ Beheer</h2>
 
         <p class="beheer-tekst">
             Beheer je opgeslagen recepten en maak een back-up.
         </p>
 
 
-       <div class="beheer-knoppen">
+        <div class="beheer-knoppen">
 
-    <button
-        type="button"
-        class="backup-knop"
-        onclick="receptenDownloaden()"
-    >
-        💾 Backup downloaden
-    </button>
-
-
-    <button
-        type="button"
-        class="backup-knop"
-        onclick="backupBestandKiezen()"
-    >
-        📂 Backup uploaden
-    </button>
+            <button
+                type="button"
+                class="backup-knop"
+                onclick="receptenDownloaden()"
+            >
+                💾 Back-up downloaden
+            </button>
 
 
-    <button
-        type="button"
-        id="allesWissenKnop"
-        class="wissen-knop"
-    >
-        🗑️ Alles wissen
-    </button>
+            <button
+                type="button"
+                class="backup-knop"
+                onclick="backupBestandKiezen()"
+            >
+                📂 Back-up uploaden
+            </button>
 
-</div>
-        
+
+            <button
+                type="button"
+                id="allesWissenKnop"
+                class="wissen-knop"
+            >
+                🗑️ Alles wissen
+            </button>
+
+        </div>
+
     </section>
 
 
+    <!-- FOOTER -->
 
-    <!-- ==================================
-         FOOTER
-    ================================== -->
-<footer class="app-footer">
+    <footer class="app-footer">
 
-    <div class="footer-maker">
-        👨‍🍳 Made by Matthijs Karst Boersma ❤️
-    </div>
+        <div class="footer-maker">
+            👨‍🍳 Made by Matthijs Karst Boersma ❤️
+        </div>
 
-</footer>
-  
+    </footer>
+
 </main>
 
 
@@ -504,5 +476,4 @@ if ("serviceWorker" in navigator) {
 
 
 </body>
-
 </html>
