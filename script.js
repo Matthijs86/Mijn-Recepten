@@ -51,10 +51,10 @@ const aantalRecent =
     document.getElementById("aantalRecent");
 
 const categorieKnoppen =
-    document.getElementById("categorieKnoppen");
+    document.querySelector(".categorie-knoppen");
 
 const alleReceptenKnop =
-    document.getElementById("alleReceptenKnop");
+    document.getElementById("allesKnop");
 
 const favorietenKnop =
     document.getElementById("favorietenKnop");
@@ -81,7 +81,7 @@ const toevoegenSectie =
     document.getElementById("toevoegenSectie");
 
 const beheerSectie =
-    document.getElementById("beheerSectie");
+    document.getElementById("beheer");
 
 const receptenSectie =
     document.getElementById("recepten");
@@ -1474,6 +1474,66 @@ function render() {
 
 }
 
+// ======================================
+// STARTPAGINA KNOPPEN
+// ======================================
+
+startToevoegen.addEventListener(
+    "click",
+    () => {
+
+        startpagina.hidden = true;
+        formulier.hidden = false;
+        categorieenSectie.hidden = true;
+        receptenSectie.hidden = true;
+        beheerSectie.hidden = true;
+
+    }
+);
+
+
+startCategorieen.addEventListener(
+    "click",
+    () => {
+
+        startpagina.hidden = true;
+        formulier.hidden = true;
+        categorieenSectie.hidden = false;
+        receptenSectie.hidden = true;
+        beheerSectie.hidden = true;
+
+    }
+);
+
+
+startFavorieten.addEventListener(
+    "click",
+    () => {
+
+        toonFavorieten();
+
+        startpagina.hidden = true;
+        formulier.hidden = true;
+        categorieenSectie.hidden = true;
+        receptenSectie.hidden = false;
+        beheerSectie.hidden = true;
+
+    }
+);
+
+
+startBeheer.addEventListener(
+    "click",
+    () => {
+
+        startpagina.hidden = true;
+        formulier.hidden = true;
+        categorieenSectie.hidden = true;
+        receptenSectie.hidden = true;
+        beheerSectie.hidden = false;
+
+    }
+);
 
 // ======================================
 // EVENT LISTENERS
@@ -1502,23 +1562,35 @@ favorietenKnop.addEventListener(
     toonFavorieten
 );
 
+if (zoekInput) {
 
-zoekInput.addEventListener(
-    "input",
-    verwerkZoekopdracht
-);
+    zoekInput.addEventListener(
+        "input",
+        verwerkZoekopdracht
+    );
 
-
-zoekWisKnop.addEventListener(
-    "click",
-    wisZoekopdracht
-);
+}
 
 
-sorteerInput.addEventListener(
-    "change",
-    render
-);
+if (zoekWisKnop) {
+
+    zoekWisKnop.addEventListener(
+        "click",
+        wisZoekopdracht
+    );
+
+}
+
+
+if (sorteerInput) {
+
+    sorteerInput.addEventListener(
+        "change",
+        render
+    );
+
+}
+
 
 terugNaarHoofdmenuKnop.addEventListener(
     "click",
