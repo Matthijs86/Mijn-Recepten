@@ -682,3 +682,69 @@ button:focus-visible {
     background: var(--lichtblauw);
     color: var(--tekst);
 }
+/* ======================================
+   CATEGORIE VERWIJDEREN
+====================================== */
+
+.categorie-verwijderen-knop {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #e5b7bd;
+    border-radius: 12px;
+    background: #f9e8eb;
+    color: #8f3948;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#categorieVerwijderenVeld {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 12px 0;
+    padding: 16px;
+    border: 1px solid var(--rand);
+    border-radius: 16px;
+    background: #f3f7fc;
+}
+
+#categorieVerwijderenVeld[hidden] {
+    display: none;
+}
+
+#categorieVerwijderenSelect {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#categorieVerwijderenBevestigenKnop,
+#categorieVerwijderenAnnulerenKnop {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#categorieVerwijderenBevestigenKnop {
+    background: #e8b8c0;
+    color: #71323d;
+}
+
+#categorieVerwijderenAnnulerenKnop {
+    background: var(--lichtblauw);
+    color: var(--tekst);
+}
