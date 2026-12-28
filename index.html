@@ -142,8 +142,49 @@
             Categorie
         </label>
 
-        <select id="categorieInput">
-        </select>
+       <select id="categorieInput">
+</select>
+
+<button
+    type="button"
+    id="nieuweCategorieKnop"
+    class="nieuwe-categorie-knop"
+>
+    ➕ Maak nieuwe categorie
+</button>
+
+<div
+    id="nieuweCategorieVeld"
+    hidden
+>
+
+    <label for="nieuweCategorieInput">
+        Naam van de nieuwe categorie
+    </label>
+
+    <input
+        type="text"
+        id="nieuweCategorieInput"
+        placeholder="Bijvoorbeeld Japans"
+        maxlength="40"
+        autocomplete="off"
+    >
+
+    <button
+        type="button"
+        id="nieuweCategorieOpslaanKnop"
+    >
+        Categorie toevoegen
+    </button>
+
+    <button
+        type="button"
+        id="nieuweCategorieAnnulerenKnop"
+    >
+        Annuleren
+    </button>
+
+</div>
 
 
         <label for="notitieInput">
