@@ -503,7 +503,12 @@ function vulCategorieSelect() {
         eersteOptie
     );
 
+    // Alle categorieën ophalen
+    const namen = alleCategorieNamen();
+
+    // Categorieën in de keuzelijst plaatsen
     namen.forEach(naam => {
+
         const optie =
             document.createElement("option");
 
@@ -519,7 +524,6 @@ function vulCategorieSelect() {
     });
 
 }
-
 
 // ======================================
 // FORMULIER LEEGMAKEN
