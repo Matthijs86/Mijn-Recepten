@@ -1450,7 +1450,19 @@ if (allesWissenKnop) {
 
 }
 
+// ======================================
+// RENDER
+// ======================================
 
+function render() {
+
+    updateDashboard();
+
+    renderCategorieKnoppen();
+
+    toonRecepten();
+
+}
 // ======================================
 // TERUGKNOPPEN AANMAKEN
 // ======================================
